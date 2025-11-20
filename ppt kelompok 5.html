@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Computing - Nilai Bisnis</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: #0a0e27;
+            overflow: hidden;
+        }
+
+        .tech-background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+        }
+
+        .grid-bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .slide {
+            width: 92%;
+            max-width: 1400px;
+            height: 88vh;
+            background: rgba(15, 20, 40, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 0 60px rgba(0, 212, 255, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            padding: 50px 60px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide:before, .slide:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 2px solid #00d4ff;
+        }
+
+        .slide:before {
+            top: 15px;
+            left: 15px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .slide:after {
+            bottom: 15px;
+            right: 15px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .slide-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3.2em;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .slide-header h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00d4ff;
+            font-size: 2.5em;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .slide-header p {
+            color: #a0d8f1;
+            font-size: 1.3em;
+            margin-top: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            color: #000;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            margin-left: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .slide-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .slide-content::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .slide-content::-webkit-scrollbar-track {
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .slide-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            border-radius: 10px;
+        }
+
+        .slide-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00d4ff;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .slide-content h3:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            border-radius: 5px;
+        }
+
+        .slide-content ul {
+            list-style: none;
+        }
+
+        .slide-content li {
+            margin-bottom: 18px;
+            padding: 18px 22px;
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #c8e6f5;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid #00d4ff;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s;
+        }
+
+        .slide-content li:hover {
+            transform: translateX(8px);
+            background: rgba(0, 212, 255, 0.1);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            border-color: #00d4ff;
+        }
+
+        .card h4 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5em;
+            margin-bottom: 12px;
+            color: #00d4ff;
+        }
+
+        .card p {
+            font-size: 1.05em;
+            line-height: 1.6;
+            color: #a0d8f1;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .method-card {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 22px;
+            border-radius: 12px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.3);
+        }
+
+        .method-card h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00d4ff;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .method-card p {
+            color: #a0d8f1;
+            line-height: 1.6;
+        }
+
+        .info-box {
+            background: rgba(123, 47, 247, 0.1);
+            padding: 22px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 5px solid #7b2ff7;
+            border: 1px solid rgba(123, 47, 247, 0.3);
+            transition: all 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateX(8px);
+            box-shadow: 0 0 25px rgba(123, 47, 247, 0.2);
+        }
+
+        .info-box h4 {
+            font-family: 'Orbitron', sans-serif;
+            color: #7b2ff7;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .info-box p {
+            color: #c8e6f5;
+            line-height: 1.6;
+            font-size: 1.05em;
+        }
+
+        .highlight-box {
+            background: rgba(0, 212, 255, 0.05);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .highlight-box p {
+            color: #00d4ff;
+            font-size: 1.3em;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .team-member {
+            background: rgba(0, 212, 255, 0.05);
+            padding: 18px;
+            border-radius: 10px;
+            margin: 10px 0;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-left: 4px solid #00d4ff;
+            transition: all 0.3s;
+        }
+
+        .team-member:hover {
+            transform: translateX(8px);
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        .team-member span:first-child {
+            color: #00d4ff;
+            font-weight: 600;
+            font-size: 1.2em;
+        }
+
+        .team-member span:last-child {
+            color: #888;
+            margin-left: 10px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        .stat {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            color: #fff;
+            padding: 6px 16px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin: 0 5px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-button {
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .slide-number {
+            font-family: 'Orbitron', sans-serif;
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        .progress-dots {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            position: absolute;
+            bottom: 65px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.3);
+            border: 1px solid rgba(0, 212, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot:hover {
+            background: rgba(0, 212, 255, 0.5);
+        }
+
+        .dot.active {
+            background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+            transform: scale(1.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="tech-background"></div>
+    <div class="grid-bg"></div>
+
+    <div class="presentation-container">
+        <!-- Slide 1 -->
+        <div class="slide active">
+            <div class="slide-header">
+                <h1>CLOUD COMPUTING</h1>
+                <p>Mengukur <span class="highlight">Nilai Bisnis</span> Penggunaan Teknologi Cloud <span class="badge">INDUSTRI 5.0</span></p>
+            </div>
+            <div class="slide-content">
+                <h3 style="text-align: center; padding: 0;">KELOMPOK 5</h3>
+                <div style="margin-top: 25px;">
+                    <div class="team-member">
+                        <span>Raihan Muhammad Faqih</span>
+                        <span>251552010051</span>
+                    </div>
+                    <div class="team-member">
+                        <span>Naja Amal Muhlisin</span>
+                        <span>251552010050</span>
+                    </div>
+                    <div class="team-member">
+                        <span>Naufal Maulid Abu Fakhri</span>
+                        <span>251572010036</span>
+                    </div>
+                    <div class="team-member">
+                        <span>M. Muslim Al-Hanif</span>
+                        <span>251572010006</span>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <p>Dosen: Errus Effendi, S.Sos., M.P.</p>
+                    <p style="margin-top: 15px; color: #7b2ff7;">UNIVERSITAS TAZKIA 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>LATAR BELAKANG</h2>
+            </div>
+            <div class="slide-content">
+                <h3>Industri 5.0 dan Cloud Computing</h3>
+                <ul>
+                    <li>Industri 5.0 menggabungkan <span class="highlight">teknologi dan manusia</span> untuk bekerja lebih efisien</li>
+                    <li>Cloud Computing menjadi <span class="highlight">fondasi utama</span> dalam transformasi digital perusahaan</li>
+                    <li>Menawarkan solusi penyimpanan dan pengolahan data tanpa perlu infrastruktur fisik yang mahal</li>
+                    <li>Memberikan fleksibilitas tinggi dan dapat diakses dari mana saja</li>
+                </ul>
+                <h3 style="margin-top: 25px;">Permasalahan</h3>
+                <ul>
+                    <li>Banyak perusahaan menggunakan cloud hanya karena <span class="highlight">mengikuti tren</span></li>
+                    <li>Belum memahami secara jelas manfaat finansial dan operasional yang didapat</li>
+                    <li>Kesulitan dalam menghitung dan <span class="highlight">mengukur nilai bisnis</span> dari investasi cloud</li>
+                    <li>Sering terjadi pembengkakan biaya karena kurang pemantauan penggunaan</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>TUJUAN PENELITIAN</h2>
+            </div>
+            <div class="slide-content">
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Mengukur Nilai Bisnis</h4>
+                        <p>Memahami cara mengukur nilai bisnis cloud dari segi penghematan biaya, produktivitas, dan efisiensi operasional</p>
+                    </div>
+                    <div class="card">
+                        <h4>Analisis Komprehensif</h4>
+                        <p>Menganalisis komponen biaya dan manfaat cloud dari berbagai perspektif bisnis dan teknis</p>
+                    </div>
+                    <div class="card">
+                        <h4>Studi Kasus Nyata</h4>
+                        <p>Melihat implementasi cloud di perusahaan besar untuk mendapatkan pembelajaran praktis</p>
+                    </div>
+                    <div class="card">
+                        <h4>Panduan Praktis</h4>
+                        <p>Memberikan rekomendasi dan strategi untuk mengoptimalkan penggunaan cloud computing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>METODOLOGI PENELITIAN</h2>
+            </div>
+            <div class="slide-content">
+                <h3>Tiga Pendekatan Penelitian</h3>
+                <div class="grid-3">
+                    <div class="method-card">
+                        <h4>Deskriptif</h4>
+                        <p>Menggambarkan penerapan cloud dan pengalaman pengguna melalui wawancara dan survei</p>
+                    </div>
+                    <div class="method-card">
+                        <h4>Kuantitatif</h4>
+                        <p>Menganalisis data biaya, pola penggunaan, dan komponen biaya yang signifikan</p>
+                    </div>
+                    <div class="method-card">
+                        <h4>Studi Kasus</h4>
+                        <p>Evaluasi mendalam pada perusahaan yang menggunakan cloud skala besar</p>
+                    </div>
+                </div>
+                <h3 style="margin-top: 30px;">Teknik Pengumpulan Data</h3>
+                <ul>
+                    <li>Wawancara dengan manajer IT dan tim operasional perusahaan</li>
+                    <li>Analisis laporan penggunaan layanan cloud dan dokumen anggaran</li>
+                    <li>Survei kepada pengguna akhir tentang pengalaman mereka</li>
+                    <li>Evaluasi biaya pemrosesan, penyimpanan, dan transfer data</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>NILAI BISNIS CLOUD</h2>
+            </div>
+            <div class="slide-content">
+                <h3>Lima Aspek Nilai Bisnis</h3>
+                <ul>
+                    <li><strong>Efisiensi Biaya:</strong> Model pembayaran sesuai penggunaan mengurangi biaya investasi infrastruktur</li>
+                    <li><strong>Skalabilitas:</strong> Kapasitas dapat ditambah atau dikurangi sesuai kebutuhan bisnis secara fleksibel</li>
+                    <li><strong>Aksesibilitas:</strong> Data dapat diakses dari berbagai lokasi, mendukung sistem kerja yang fleksibel</li>
+                    <li><strong>Keamanan:</strong> Sistem keamanan yang lebih baik dengan backup otomatis dan recovery plan</li>
+                    <li><strong>Dukungan Inovasi:</strong> Memudahkan integrasi dengan teknologi baru seperti AI dan IoT</li>
+                </ul>
+                <div class="highlight-box" style="margin-top: 25px;">
+                    <p>Cloud bukan sekadar teknologi, tetapi strategi bisnis yang mengubah cara perusahaan beroperasi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>HASIL PENELITIAN</h2>
+            </div>
+            <div class="slide-content">
+                <h3>Temuan Utama</h3>
+                <div class="info-box">
+                    <h4>Penghematan Biaya</h4>
+                    <p>Perusahaan berhasil menghemat <span class="stat">30-60%</span> biaya infrastruktur IT setelah migrasi ke cloud</p>
+                </div>
+                <div class="info-box">
+                    <h4>Peningkatan Produktivitas</h4>
+                    <p>Akses data lebih cepat dan sistem kolaborasi yang lebih baik meningkatkan efisiensi kerja tim</p>
+                </div>
+                <div class="info-box">
+                    <h4>Efisiensi Operasional</h4>
+                    <p>Otomasi proses seperti backup dan scaling mengurangi beban kerja tim IT hingga 40-50%</p>
+                </div>
+                <div class="info-box">
+                    <h4>Percepatan Inovasi</h4>
+                    <p>Perusahaan dapat mengadopsi teknologi baru seperti AI dan IoT tanpa hambatan infrastruktur</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>TANTANGAN DAN SOLUSI</h2>
+            </div>
+            <div class="slide-content">
+                <div class="grid-2">
+                    <div>
+                        <h3>Tantangan Utama</h3>
+                        <ul>
+                            <li>Tagihan bulanan yang tidak stabil dan sulit diprediksi</li>
+                            <li>Kompleksitas dalam mengelola arsitektur cloud</li>
+                            <li>Kurangnya keahlian internal dalam manajemen cloud</li>
+                            <li>Munculnya biaya tak terduga karena kurang monitoring</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Solusi Strategis</h3>
+                        <ul>
+                            <li>Implementasi tools monitoring untuk mengawasi biaya real-time</li>
+                            <li>Program pelatihan komprehensif untuk tim IT</li>
+                            <li>Perencanaan matang sebelum melakukan migrasi</li>
+                            <li>Audit biaya berkala dan optimasi berkelanjutan</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <p>Setiap tantangan memiliki solusi dengan perencanaan dan eksekusi yang tepat</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>FAKTA MENARIK</h2>
+            </div>
+            <div class="slide-content">
+                <h3>Statistik dan Data Industri</h3>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>Email Global</h4>
+                        <p>95% email di dunia disimpan di cloud infrastructure seperti Gmail, Outlook, dan Yahoo</p>
+                    </div>
+                    <div class="card">
+                        <h4>Proyeksi Pasar</h4>
+                        <p>Pasar cloud global diprediksi mencapai $1 Triliun pada tahun 2028</p>
+                    </div>
+                    <div class="card">
+                        <h4>Platform Streaming</h4>
+                        <p>Netflix dan Spotify beroperasi 100% di cloud untuk melayani jutaan pengguna bersamaan</p>
+                    </div>
+                    <div class="card">
+                        <h4>Efisiensi Energi</h4>
+                        <p>Cloud data center 88% lebih hemat energi dibanding infrastruktur tradisional</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>KESIMPULAN</h2>
+            </div>
+            <div class="slide-content">
+                <h3>Poin-Poin Penting</h3>
+                <ul>
+                    <li>Cloud adalah <span class="highlight">kebutuhan strategis</span>, bukan hanya tren teknologi</li>
+                    <li>Penghematan biaya mencapai <span class="stat">30-60%</span> dengan implementasi yang tepat</li>
+                    <li>Nilai bisnis meliputi produktivitas, fleksibilitas, keamanan, dan inovasi</li>
+                    <li>Monitoring dan pengukuran rutin sangat penting untuk <span class="highlight">maksimalkan ROI</span></li>
+                    <li>Keahlian cloud computing adalah skill penting untuk masa depan</li>
+                    <li>Tantangan dapat diatasi dengan perencanaan matang dan optimasi berkelanjutan</li>
+                </ul>
+                <div class="highlight-box" style="margin-top: 25px;">
+                    <p>Cloud Computing bukan tentang teknologi semata, tetapi tentang transformasi bisnis yang cerdas</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h2>REKOMENDASI</h2>
+            </div>
+            <div class="slide-content">
+                <h3>Untuk Perusahaan</h3>
+                <ul>
+                    <li>Lakukan analisis kebutuhan menyeluruh sebelum migrasi ke cloud</li>
+                    <li>Implementasikan monitoring tools dari hari pertama penggunaan</li>
+                    <li>Investasi pada pelatihan dan sertifikasi tim IT</li>
+                    <li>Lakukan review dan optimasi biaya secara berkala</li>
+                </ul>
+                <h3 style="margin-top: 25px;">Untuk Mahasiswa dan Profesional IT</h3>
+                <ul>
+                    <li>Pelajari cloud computing sebagai skill wajib di era digital</li>
+                    <li>Dapatkan sertifikasi dari provider utama seperti AWS, Azure, atau Google Cloud</li>
+                    <li>Praktik langsung dengan memanfaatkan free tier yang disediakan</li>
+                    <li>Bergabung dengan komunitas cloud untuk networking dan pembelajaran</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div class="slide">
+            <div class="slide-header">
+                <h1>TERIMA KASIH</h1>
+            </div>
+            <div class="slide-content" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+                <div style="font-size: 1.5em; color: #00d4ff; margin-bottom: 30px;">
+                    <p>Terima kasih atas perhatiannya</p>
+                </div>
+                <div class="highlight-box" style="width: 80%;">
+                    <p style="font-size: 1.3em; margin-bottom: 10px;">KELOMPOK 5</p>
+                    <p style="font-size: 1.1em; color: #a0d8f1;">Universitas Tazkia</p>
+                    <p style="margin-top: 10px; color: #7b2ff7;">Pengantar Teknologi Informasi</p>
+                </div>
+                <div class="highlight-box" style="width: 80%; margin-top: 25px;">
+                    <p style="font-size: 1.2em;">Siap untuk sesi tanya jawab</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="navigation">
+            <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">PREV</button>
+            <span class="slide-number"><span id="currentSlide">1</span> / <span id="totalSlides">11</span></span>
+            <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">NEXT</button>
+        </div>
+
+        <div class="progress-dots">
+            <div class="dot active" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+            <div class="dot" onclick="goToSlide(3)"></div>
+            <div class="dot" onclick="goToSlide(4)"></div>
+            <div class="dot" onclick="goToSlide(5)"></div>
+            <div class="dot" onclick="goToSlide(6)"></div>
+            <div class="dot" onclick="goToSlide(7)"></div>
+            <div class="dot" onclick="goToSlide(8)"></div>
+            <div class="dot" onclick="goToSlide(9)"></div>
+            <div class="dot" onclick="goToSlide(10)"></div>
+            <div class="dot" onclick="goToSlide(11)"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = document.querySelectorAll('.slide').length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+
+        function updateDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index + 1 === currentSlide);
+            });
+        }
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            
+            if (n > totalSlides) {
+                currentSlide = totalSlides;
+            }
+            if (n < 1) {
+                currentSlide = 1;
+            }
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+            
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+            
+            updateDots();
+        }
+
+        function changeSlide(n) {
+            currentSlide += n;
+            showSlide(currentSlide);
+        }
+
+        function goToSlide(n) {
+            currentSlide = n;
+            showSlide(currentSlide);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                changeSlide(-1);
+            } else if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                changeSlide(1);
+            }
+        });
+
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50) {
+                changeSlide(1);
+            }
+            if (touchEndX > touchStartX + 50) {
+                changeSlide(-1);
+            }
+        }
+
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
